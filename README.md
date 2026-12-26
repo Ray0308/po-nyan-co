@@ -30,12 +30,12 @@ npm start
 
 ## GitHub Pages
 
-`main` に push すると GitHub Actions が静的ファイルを書き出し、GitHub Pages に公開します。公開 URL は `https://ray0308.github.io/po-nyan-co/` です。
+公開 URL は `https://ray0308.github.io/po-nyan-co/` です。いまの Pages 設定は `main` ブランチのルートを公開しています。そのため、静的に書き出したサイト本体もリポジトリのルートに置いてあります。
 
-ローカルで同じ書き出しを確認する場合:
+サイトを更新したら、書き出し直してルートの公開ファイルも更新します。
 
 ```bash
 npm run build:pages
 ```
 
-`out` フォルダができます。GitHub Pages では `/po-nyan-co/` 配下で配信されます。
+`out` の中身をリポジトリのルートへコピーし、`.nojekyll` を残したまま `main` に push します。GitHub Pages では `/po-nyan-co/` 配下で配信されます。
