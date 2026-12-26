@@ -2,7 +2,11 @@
   var root = document.getElementById('progress');
   if (!root || root.dataset.bound === '1') return;
   root.dataset.bound = '1';
-var MARK_SVG = '<img class="empty-logo" src="/images/asset-29-1441cbdf194d.webp" alt="">';
+var BASE = document.documentElement.getAttribute("data-base") || "";
+function withBase(url){
+  return typeof url === "string" && url.indexOf("/images/") === 0 ? BASE + url : url;
+}
+var MARK_SVG = '<img class="empty-logo" src="' + withBase("/images/asset-29-1441cbdf194d.webp") + '" alt="">';
 var PRODUCTS = [
   { id:"driver", family:"club", familyLabel:"VOID CLAW", name:"VOID CLAW VX-01 ドライバー",
     desc:"ブラックヘッドのVX-01（ロフト10.5°）と、ホワイトヘッドの高弾道モデルVX-01 HL（ロフト12°）の2モデル。460ccヘッドに可変ウェイトを搭載し、フェース中央の肉球シリコン™がインパクト時の衝撃と振動を吸収。芯を外した際のボール初速の低下を抑え、方向性の安定を目指しました。専用ヘッドカバー付属。",
@@ -73,6 +77,10 @@ var PRODUCTS = [
     stars:"★★★★☆", reviews:"レビュー 666件", swatches:["#111114","#e60023"],
     options:["フリーサイズ"] }
 ];
+PRODUCTS.forEach(function(p){
+  p.img = withBase(p.img);
+  if(p.colors) p.colors.forEach(function(c){ c.img = withBase(c.img); });
+});
 
 var cart = {};
 var selected = {};
